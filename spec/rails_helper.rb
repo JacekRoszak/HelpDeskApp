@@ -19,15 +19,6 @@ end
 
 Capybara.javascript_driver = :selenium_chrome
 
-# Capybara 3.35 clears cookies after each JS test with origin '*', which newer Chrome rejects.
-Capybara::Selenium::Driver::ChromeDriver.prepend(Module.new do
-  def execute_cdp(cmd, params = {})
-    return super('Network.clearBrowserCookies') if cmd == 'Storage.clearDataForOrigin' && params[:origin] == '*'
-
-    super
-  end
-end)
-
 RSpec.configure do |config|
   config.include Devise::Test::IntegrationHelpers
   config.backtrace_exclusion_patterns = [
